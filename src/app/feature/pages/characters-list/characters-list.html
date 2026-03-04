@@ -1,0 +1,40 @@
+<section class="characters-page portal-gradient">
+	<header class="cl-header">
+		<div class="title-wrap">
+			<h1 class="title">Characters</h1>
+			<p class="subtitle">Explore the Rick & Morty universe</p>
+		</div>
+		<div class="controls">
+			<input 
+            class="search" 
+  			placeholder="Search characters..." 
+  			(input)="query = $any($event.target).value; searchByName()" 
+			/>
+			<div class="filters">
+				<button class="chip" [class.active]="statusFilter==='all'" (click)="setStatus('all')">All</button>
+				<button class="chip" [class.active]="statusFilter==='alive'" (click)="setStatus('alive')">Alive</button>
+				<button class="chip" [class.active]="statusFilter==='dead'" (click)="setStatus('dead')">Dead</button>
+				<button class="chip" [class.active]="statusFilter==='unknown'" (click)="setStatus('unknown')">Unknown</button>
+			</div>
+		</div>
+	</header>
+
+	<main class="list-wrap">
+		<div *ngIf="loading" class="loading">Loading characters…</div>
+		<div *ngIf="error" class="error">{{ error }}</div>
+
+		<div class="grid" *ngIf="!loading && !error">
+			<article *ngFor="let c of characters" class="card card-glow">
+				<div class="avatar" [style.backgroundImage]="'url(' + c.image + ')'" role="img" aria-label="{{c.name}}"></div>
+				<div class="card-body">
+					<h2 class="name">{{ c.name }}</h2>
+					<p class="meta">{{ c.species }} • <span class="status">{{ c.status }}</span></p>
+					<p class="origin">Origin: {{ c.origin?.name || 'Unknown' }}</p>
+				</div>
+			</article>
+		</div>
+
+		<p *ngIf="!loading && !error && characters.length===0" class="empty">No characters found.</p>
+	</main>
+</section> 
+
